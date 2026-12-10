@@ -28,6 +28,27 @@ RUN set -eux; \
     mkdir -p /nvim-lsp-bin; \
     cp "$(command -v markdown-oxide)" /nvim-lsp-bin/markdown-oxide
 
+FROM debian:trixie-slim AS rust-analyzer-downloader
+
+ARG TARGETARCH
+
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl; \
+    rm -rf /var/lib/apt/lists/*; \
+    case "${TARGETARCH}" in \
+        amd64) target=x86_64-unknown-linux-gnu ;; \
+        arm64) target=aarch64-unknown-linux-gnu ;; \
+        *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac; \
+    mkdir -p /nvim-lsp-bin; \
+    curl -fsSL --retry 3 --proto "=https" --tlsv1.2 \
+        "https://github.com/rust-lang/rust-analyzer/releases/latest/download/rust-analyzer-${target}.gz" \
+        | gunzip > /nvim-lsp-bin/rust-analyzer; \
+    chmod 0755 /nvim-lsp-bin/rust-analyzer
+
 FROM rust:slim-trixie AS tree-sitter-builder
 
 ARG TREE_SITTER_CLI_VERSION
@@ -61,6 +82,7 @@ COPY nvim ${XDG_CONFIG_HOME}/nvim
 COPY scripts/install_neovim.sh /usr/local/bin/install_neovim.sh
 
 COPY --from=markdown-oxide-builder /nvim-lsp-bin/markdown-oxide ${NVIM_LSP_BIN_DIR}/markdown-oxide
+COPY --from=rust-analyzer-downloader /nvim-lsp-bin/rust-analyzer ${NVIM_LSP_BIN_DIR}/rust-analyzer
 COPY --from=tree-sitter-builder /parser /usr/local/lib/nvim/parser
 COPY --from=tree-sitter-builder /queries /usr/local/share/nvim/runtime/queries
 

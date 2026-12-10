@@ -11,7 +11,7 @@ Neovim 実行専用の Docker コンテナ。
 | ---------- | ---- |
 | Neovim | v0.12.5 |
 | ベースイメージ | debian:trixie-slim |
-| 同梱コマンド | `git` / `curl` / `rg` / `markdown-oxide` |
+| 同梱コマンド | `git` / `curl` / `rg` / `markdown-oxide` / `rust-analyzer` |
 
 ### プラグイン
 
