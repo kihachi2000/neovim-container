@@ -63,7 +63,8 @@ commandTests:
     command: "nvim"
     args:
       - "--headless"
-      - "+edit test.rs"
+      - "+lua vim.fn.mkdir('/tmp/rust-analyzer-test/src', 'p'); vim.fn.writefile({ '{\"crates\":[{\"root_module\":\"src/main.rs\",\"edition\":\"2021\",\"deps\":[],\"cfg\":[],\"is_proc_macro\":false}]}' }, '/tmp/rust-analyzer-test/rust-project.json'); vim.fn.writefile({ 'fn main() {}' }, '/tmp/rust-analyzer-test/src/main.rs')"
+      - "+edit /tmp/rust-analyzer-test/src/main.rs"
       - "+sleep 5"
       - "+lua print(#vim.lsp.get_clients({name='rust_analyzer'}) > 0 and 'OK' or 'NG')"
       - "+qa"
