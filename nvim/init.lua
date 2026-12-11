@@ -22,5 +22,6 @@ require("lazy").setup("plugins", {
 })
 
 require("lsp_markdown_oxide")
+require("lsp_rust_analyzer")
 require("autocmds")
 require("colorscheme")

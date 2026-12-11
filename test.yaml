@@ -53,6 +53,21 @@ commandTests:
       - "+qa"
     expectedError: ["OK"]
 
+  - name: "rust-analyzer starts"
+    command: "/usr/local/lib/nvim/lsp/rust-analyzer"
+    args:
+      - "--version"
+
+  - name: "Neovim recognizes rust-analyzer"
+    command: "nvim"
+    args:
+      - "--headless"
+      - "+edit test.rs"
+      - "+sleep 5"
+      - "+lua print(#vim.lsp.get_clients({name='rust_analyzer'}) > 0 and 'OK' or 'NG')"
+      - "+qa"
+    expectedError: ["OK"]
+
   # Tree-sitter Parsers
   # diff は見つからなかったためとりあえず検証スキップ
   - name: "Tree-sitter parsers load"
