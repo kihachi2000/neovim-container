@@ -35,7 +35,7 @@ commandTests:
       - "--headless"
       - "+qa"
     excludedOutput: [".+"]
-    excludedError: [".+"] 
+    excludedError: [".+"]
 
   # Language Servers
   - name: "markdown-oxide starts"
@@ -51,7 +51,8 @@ commandTests:
       - "+sleep 5"
       - "+lua print(#vim.lsp.get_clients({name='markdown_oxide'}) > 0 and 'OK' or 'NG')"
       - "+qa"
-    expectedError: ["OK"]
+    expectedError: ["^OK\\s*$"]
+    excludedOutput: [".+"]
 
   - name: "rust-analyzer starts"
     command: "/usr/local/lib/nvim/lsp/rust-analyzer"
@@ -62,11 +63,13 @@ commandTests:
     command: "nvim"
     args:
       - "--headless"
-      - "+edit test.rs"
+      - "+lua vim.fn.mkdir('/tmp/rust-analyzer-test/src', 'p'); vim.fn.writefile({ '{\"crates\":[{\"root_module\":\"src/main.rs\",\"edition\":\"2021\",\"deps\":[],\"cfg\":[],\"is_proc_macro\":false}]}' }, '/tmp/rust-analyzer-test/rust-project.json'); vim.fn.writefile({ 'fn main() {}' }, '/tmp/rust-analyzer-test/src/main.rs')"
+      - "+edit /tmp/rust-analyzer-test/src/main.rs"
       - "+sleep 5"
       - "+lua print(#vim.lsp.get_clients({name='rust_analyzer'}) > 0 and 'OK' or 'NG')"
       - "+qa"
-    expectedError: ["OK"]
+    expectedError: ["^OK\\s*$"]
+    excludedOutput: [".+"]
 
   # Tree-sitter Parsers
   # diff は見つからなかったためとりあえず検証スキップ
@@ -74,9 +77,10 @@ commandTests:
     command: "nvim"
     args:
       - "--headless"
-      - "+lua print(vim.inspect(vim.tbl_map(function(p) return vim.fn.fnamemodify(p, ':t:r') end, vim.api.nvim_get_runtime_file('parser/*', true))))"
+      - "+lua io.stdout:write(vim.inspect(vim.tbl_map(function(p) return vim.fn.fnamemodify(p, ':t:r') end, vim.api.nvim_get_runtime_file('parser/*', true))))"
       - "+qa"
-    expectedError:
+    excludedError: [".+"]
+    expectedOutput:
       - "\"bash\""
       - "\"c\""
       - "\"capnp\""
