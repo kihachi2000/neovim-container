@@ -3,7 +3,7 @@ return {
     dependencies = { "nvim-tree/nvim-web-devicons", opt = true },
     config = function()
         local options = {}
-        options.theme = "yash"
+        options.theme = "auto"
 
         local diagnostics = { "diagnostics" }
         diagnostics.sources = { "nvim_diagnostic" }
