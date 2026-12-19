@@ -42,5 +42,4 @@ Neovim 実行専用の Docker コンテナ。
 | hrsh7th/vim-vsnip-integ | latest |
 | kylechui/nvim-surround | * |
 | nvim-telescope/telescope-file-browser.nvim | latest |
-| nvimtools/none-ls.nvim | latest |
 | EdenEast/nightfox.nvim | latest |
