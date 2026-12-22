@@ -47,12 +47,13 @@ commandTests:
     command: "nvim"
     args:
       - "--headless"
-      - "+edit test.md"
+      - "+lua vim.fn.mkdir('/tmp/markdown-oxide-test/.obsidian', 'p')"
+      - "+edit /tmp/markdown-oxide-test/test.md"
       - "+sleep 5"
       - "+lua print(#vim.lsp.get_clients({name='markdown_oxide'}) > 0 and 'OK' or 'NG')"
       - "+qa"
-    expectedError: ["^OK\\s*$"]
-    excludedOutput: [".+"]
+    expectedOutput: ["^OK\\s*$"]
+    excludedError: [".+"]
 
   - name: "rust-analyzer starts"
     command: "/usr/local/lib/nvim/lsp/rust-analyzer"
@@ -68,8 +69,8 @@ commandTests:
       - "+sleep 5"
       - "+lua print(#vim.lsp.get_clients({name='rust_analyzer'}) > 0 and 'OK' or 'NG')"
       - "+qa"
-    expectedError: ["^OK\\s*$"]
-    excludedOutput: [".+"]
+    expectedOutput: ["^OK\\s*$"]
+    excludedError: [".+"]
 
   # Tree-sitter Parsers
   # diff は見つからなかったためとりあえず検証スキップ
